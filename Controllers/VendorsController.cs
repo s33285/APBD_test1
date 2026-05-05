@@ -1,9 +1,7 @@
-using APBD_TASK_7.Exceptions;
 using APBD_TEST.DTOs;
 using APBD_TEST.Exceptions;
 using APBD_TEST.Services;
 using Microsoft.AspNetCore.Mvc;
-
 namespace APBD_TEST.Controllers;
 
 [ApiController]
@@ -11,7 +9,6 @@ namespace APBD_TEST.Controllers;
 public class VendorsController : ControllerBase
 {
     private readonly IVendorService _vendorService;
-
     public VendorsController(IVendorService vendorService)
     {
         _vendorService = vendorService;
@@ -40,11 +37,7 @@ public class VendorsController : ControllerBase
         {
             return NotFound(ex.Message);
         }
-        catch (ConflictException ex)
-        {
-            return Conflict(ex.Message);
-        }
 
-        return CreatedAtAction(nameof(GetVendor), new { code = request.Code }, null);
+        return CreatedAtAction(nameof(GetVendor), new {code = request.Code}, null);
     }
 }
