@@ -1,5 +1,5 @@
-using APBD_TASK_7.Repositories;
-using APBD_TASK_7.Services;
+using APBD_TEST.Repositories;
+using APBD_TEST.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,8 +7,8 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddScoped<IRentalRepository, RentalRepository>();
-builder.Services.AddScoped<IRentalService, RentalService>();
+builder.Services.AddScoped<IVendorRepository, VendorRepository>();
+builder.Services.AddScoped<IVendorService, VendorService>();
 
 var app = builder.Build();
 
